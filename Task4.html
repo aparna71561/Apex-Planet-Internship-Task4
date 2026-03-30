@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Advanced Project</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background: linear-gradient(to right, teal, darkcyan);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #222;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 20px;
+        }
+
+        h2 {
+            color: teal;
+        }
+
+        /* TO-DO */
+        input, textarea {
+            padding: 8px;
+            width: 220px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            background-color: teal;
+            color: white;
+            border-radius: 5px;
+        }
+
+        li {
+            list-style: none;
+            margin: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .done {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        /* PRODUCTS */
+        .products {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            margin: 10px;
+            padding: 15px;
+            width: 150px;
+            border-radius: 10px;
+            box-shadow: 0 0 5px gray;
+        }
+
+        /* CONTACT */
+        .contact-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            width: 250px;
+            margin: auto;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Web Project 🚀</h1>
+</header>
+
+<nav>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#todo">To-Do</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+    <h2>About Me</h2>
+    <p>Hey!!I am Aparna a passionate web development student.</p>
+
+    <h3>My Skills</h3>
+    <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>Responsive Design</li>
+        <li>Basic Projects</li>
+    </ul>
+</section>
+
+<!-- TODO -->
+<section id="todo">
+    <h2>To-Do App ✅</h2>
+
+    <input type="text" id="taskInput" placeholder="Enter task">
+    <button onclick="addTask()">Add</button>
+
+    <ul id="taskList"></ul>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+    <h2>Products 🛒</h2>
+
+    <button onclick="sortLowToHigh()">Sort Low → High</button>
+    <button onclick="sortHighToLow()">Sort High → Low</button>
+
+    <div class="products" id="productContainer"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Me 📞</h2>
+
+    <div class="contact-box">
+        <p><b>Name:</b> Your Name</p>
+        <p><b>Email:</b> your@email.com</p>
+
+        <h3>Send Message</h3>
+        <input type="text" placeholder="Your Name"><br>
+        <input type="email" placeholder="Your Email"><br>
+        <textarea placeholder="Your Message"></textarea><br>
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</section>
+
+<script>
+// ===== TO-DO =====
+let tasks = JSON.parse(localStorage.getItem("tasks2")) || [];
+
+function renderTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((task, index) => {
+        let li = document.createElement("li");
+
+        li.innerHTML = `
+            <span onclick="toggleDone(${index})" class="${task.done ? 'done' : ''}">
+                ${task.text}
+            </span>
+            <button onclick="deleteTask(${index})">X</button>
+        `;
+
+        list.appendChild(li);
+    });
+
+    localStorage.setItem("tasks2", JSON.stringify(tasks));
+}
+
+function addTask() {
+    let input = document.getElementById("taskInput");
+
+    if (input.value !== "") {
+        tasks.push({ text: input.value, done: false });
+        input.value = "";
+        renderTasks();
+    }
+}
+
+function toggleDone(index) {
+    tasks[index].done = !tasks[index].done;
+    renderTasks();
+}
+
+function deleteTask(index) {
+    tasks.splice(index, 1);
+    renderTasks();
+}
+
+renderTasks();
+
+
+// ===== PRODUCTS =====
+let products = [
+    { name: "Shoes", price: 400 },
+    { name: "Watch", price: 800 },
+    { name: "Bag", price: 300 },
+    { name: "Headphones", price: 1200 }
+];
+
+function displayProducts() {
+    let container = document.getElementById("productContainer");
+    container.innerHTML = "";
+
+    products.forEach(p => {
+        let div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `
+            <h4>${p.name}</h4>
+            <p>₹${p.price}</p>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function sortLowToHigh() {
+    products.sort((a, b) => a.price - b.price);
+    displayProducts();
+}
+
+function sortHighToLow() {
+    products.sort((a, b) => b.price - a.price);
+    displayProducts();
+}
+
+displayProducts();
+
+
+// ===== CONTACT BUTTON =====
+function sendMessage() {
+    alert("Message sent successfully!");
+}
+</script>
+
+</body>
+</html>
